@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  passwordHash    String
+  username        String
+  techStack       String[]
+  hiddenTechStack String[] @default([])
+  avatar          String   @default("🧑‍💻")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  stats          Stats?
+  projectHistory ProjectHistory[]
+}
+
+model Stats {
+  userId            String   @id
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  streak            Int      @default(0)
+  streakRisk        String   @default("low")
+  graceTokens       Int      @default(2)
+  totalCompleted    Int      @default(0)
+  xp                Int      @default(0)
+  level             Int      @default(1)
+  skillIndex        Int      @default(20)
+  lastCompletedDate String?
+  weaknessProfile   Json     @default("{\"logicErrors\":0,\"edgeCases\":0,\"performance\":0,\"readability\":0,\"testing\":0}")
+  unlockedSkills    String[] @default([])
+  badges            Json     @default("[]")
+}
+
+model ProjectHistory {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  difficulty  String
+  language    String
+  starterCode String   @db.Text
+  testCases   Json
+  hints       Json
+  type        String?  @default("standard")
+  constraints Json?
+  timeLimit   Int?
+  completedAt String?
+  userCode    String?  @db.Text
+  rating      Float?
+  feedback    String?  @db.Text
+  timestamp   BigInt
+}
