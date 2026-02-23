@@ -4,7 +4,7 @@
 
 ## 🚀 Features
 
--   **AI-Powered Project Generation**: Uses **Google Gemini 2.0 Flash** to create unique coding tasks based on your selected "Vibe" and Tech Stack.
+-   **AI-Powered Project Generation**: Uses **Google Gemini 2.0/3.0 Flash** to create unique coding tasks based on your selected "Vibe" and Tech Stack.
 -   **Vibe-Based Learning**: Choose from vibes like *Creative*, *Zen*, *Scholarly*, *Chaos*, and more to tailor your practice session.
 -   **Smart Code Review**: Get instant feedback on your code, including ratings, tips, and improved code snippets.
 -   **Progress Tracking**: Track your completed projects, streaks, and skill growth with visual charts.
