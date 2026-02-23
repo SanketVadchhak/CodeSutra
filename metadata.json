@@ -1,5 +1,5 @@
 {
-  "name": "VibeBot",
-  "description": "A micro-project generator that tailors coding challenges to your daily vibe. Select an emoji, get a bite-sized coding task, and track your streaks.",
+  "name": "CodeSutra",
+  "description": "CodeSutra is an intelligent, vibe-based coding mentorship platform designed to break the monotony of standard tutorials. By combining modern web technologies with the power of AI, CodeSutra transforms software practice into a personalized, mood-adaptive experience.",
   "requestFramePermissions": []
 }
